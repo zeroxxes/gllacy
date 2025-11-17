@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<main>
+    <h1 class="visually-hidden">Gllacy</h1>
+    <section class="promo container">
+        <h2 class="visually-hidden">Спец. предложения</h2>
+        <div class="slide slide1 slide-active">
+            <h3 class="slide-title">Крем-брюле и пломбир с малиновым джемом</h3>
+            <button class="button button-slide">Давайте оба!</button>
+        </div>
+        <div class="slide slide2">
+            <h3 class="slide-title">Шоколадный пломбир и лимонный сорбет </h3>
+            <button class="button button-slide">Давайте оба!</button>
+        </div>
+        <div class="slide slide3">
+            <h3 class="slide-title">Пломбир с помадкой и клубничный щербет</h3>
+            <button class="button button-slide">Давайте оба!</button>
+        </div>
+        <ul class="slide-buttons">
+            <li>
+                <button class="slide-button slide-button-active" id="toggle1">1</button>
+            </li>
+            <li>
+                <button class="slide-button" id="toggle2">2</button>
+            </li>
+            <li>
+                <button class="slide-button" id="toggle3">3</button>
+            </li>
+        </ul>
+
+    </section>
+    <section class="actions container">
+        <h2 class="visually-hidden">Акции</h2>
+        <ul class="actions-list">
+            <li class="action action-raspberry">
+                <h3 class="action-title">Малинка даром!</h3>
+                <p class="action-text">При покупке 2 кг любого фруктового мороженого, добавим в ваш заказ банку
+                    малинового варенья
+                    бесплатно.</p>
+                <button class="action-button button">Хочу варенье!</button>
+            </li>
+            <li class="action action-chocolate">
+                <h3 class="action-title">Шоколадки даром!</h3>
+                <p class="action-text">При покупке 2 кг пломбира, добавим в ваш заказ упаковку вкуснейшей шоколадной
+                    присыпки совершенно
+                    бесплатно.</p>
+                <button class="action-button button">Хочу шоколадки!</button>
+            </li>
+        </ul>
+    </section>
+    <section class="products container">
+        <h2 class="visually-hidden">Хиты</h2>
+        <ul class="products-list">
+            {% for product in hits %}
+            {% include 'product_card.html' %}
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="about container">
+        <h2 class="visually-hidden">О нас</h2>
+        <p class="about-text">Магазин Глэйси — это онлайн- и офлайн-магазин по продаже мороженого собственного
+            производства на развес
+        </p>
+        <ul class="about-list">
+            <li class="about-item about-item-ice">Все наше мороженое изготавливается на собственном производстве, с
+                использованием
+                современного
+                оборудования и проверенных временем технологий.
+            </li>
+            <li class="about-item about-item-cow">Закупка ингредиентов производится только у проверенных фермерских
+                хозяйств и
+                компаний, с которыми
+                нас связывает долговременное сотрудничество.
+            </li>
+            <li class="about-item about-item-eco">Для приготовления мороженого используются настоящие сливки и
+                молоко высочайшего
+                качества. Все
+                дополнительные ингредиенты и добавки произведены из натурального, экологически чистого сырья.
+            </li>
+            <li class="about-item about-item-temp">Доставка нашего мороженого до заказчиков осуществляется в
+                специальном термопаке,
+                который не дает
+                мороженому растаять в пути и позволяет сохранить превосходный вкус.
+            </li>
+        </ul>
+    </section>
+    <div class="sections-wrapper container">
+        <section class="news">
+            <h2 class="news-title">Новое в нашем блоге</h2>
+            <a href="" class="news-link">10 способов сервировкифруктовых щербетов кстолу</a>
+        </section>
+        <section class="sub">
+            <div class="sub-wrapper">
+                <h2 class="visually-hidden">Подписка на новостную рассылку</h2>
+                <p class="news-sub">Подпишитесь на нашу сладкую рассылку и будете всегда в курсе всего самого
+                    вкусного,
+                    что у нас происходит.
+                    Обещаем не спамить и не слать всякой ненужной ерунды. Честно =) </p>
+                <form method="post" action="{% url 'newsletter_url' %}" class="email-form">
+                    {% csrf_token %}
+                    <input name="email" class="input" type="email" placeholder="email@example.com">
+                    <button type="submit" class="button">Отправить</button>
+                </form>
+            </div>
+        </section>
+    </div>
+    <section class="contacts">
+        <h2 class="visually-hidden">Контакты</h2>
+        <img class="contacts-pin" src="{% static 'svg/pin.svg' %}" alt="">
+        <div class="contacts-wrapper">
+            <h3 class="address-title">Адрес главного офиса и офлайн-магазина:</h3>
+            <p class="address">ул. Большая Конюшенная 19/8, Санкт-Петербургул.</p>
+            <p class="phone-title">Для заказов по телефону:</p>
+            <p class="phone-number">8 812 450-25-25</p>
+            <p class="phone-desk">(с 10 до 20 ежедневно)</p>
+            <button class="button button-contacts">Форма обратной связи</button>
+        </div>
+    </section>
+    <div class="modal modal-hidden">
+        <p class="modal-title">Мы обязательно вам ответим!</p>
+        <button class="modal-close"></button>
+        <form method="post" action="{% url 'help_url' %}">
+            {% csrf_token %}
+            <input name="name" class="help-input input" type="text" placeholder="Имя Фамилия">
+            <input name="email" class="help-input input" type="email" placeholder="email@example.com">
+            <textarea class="help-text input" name="text" id="" placeholder="В свободной форме"></textarea>
+            <button type="submit" class="button help-button">Отправить</button>
+        </form>
+    </div>
+</main>
+
+{% endblock %}

@@ -1,0 +1,139 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gllacy</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+<header class="header container">
+    <div class="header-wrapper">
+        <a href="{% url 'home_url' %}"><img src="{% static 'svg/logo.svg' %}" alt=""></a>
+        <ul class="header-links">
+            <li><a href="{% url 'catalog_url' %}" class="header-link">Каталог</a></li>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'edit_profile_url' %}" class="header-link">Личный кабинет</a></li>
+            {% endif %}
+            <li><a href="" class="header-link">О Компании</a></li>
+        </ul>
+        <ul class="header-list header-buttons">
+            <li class="header-list-item">
+                <button class="header-button header-button-search">Поиск</button>
+                <div class="modal-search modal-hidden">
+                    <form method="get" action="{% url 'search_url' %}">
+                        <input name="text" class="input-search input" type="text" placeholder="Поиск">
+                    </form>
+                </div>
+            </li>
+            {% if not user.is_authenticated %}
+            <li class="header-list-item">
+                <button class="header-button header-button-enter">Вход</button>
+                <div class="modal-enter modal-hidden">
+                    <form method="post" action="{% url 'login_url' %}">
+                        {% csrf_token %}
+                        <input name="username" class="input-enter input" type="text" placeholder="login">
+                        <input name="password" class="input-enter input" type="password" placeholder="••••••••">
+                        <div class="enter-wrapper">
+                            <button type="submit" class="button-enter button">Войти</button>
+                            <div>
+                                <a class="enter-link" href="{% url 'password_reset' %}">Забыли пароль?</a>
+                                <a class="enter-link" href="{% url 'register_url' %}">Новая регистрация</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </li>
+            {% else %}
+            <li class="header-list-item">
+                <form method="post" action="{% url 'logout_url' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="header-button header-button-enter">Выход</button>
+                </form>
+            </li>
+            {% endif %}
+            <li class="header-list-item">
+                <button class="header-button header-button-cart">Пусто</button>
+                <div class="modal-cart modal-hidden">
+                    <table class="cart-table">
+                        <tr>
+                            <td class="table-first">
+                                <button class="table-delete"></button>
+                            </td>
+                            <td class="table-second">
+                                <img src="{% static 'images/hit1.png' %}" alt="" width="33">
+                            </td>
+                            <td class="table-third">
+                                Пломбир с апельсиновым джемом
+                            </td>
+                            <td class="table-fourth">
+                                1 кг х <span class="cart-price"> 200 руб.</span>
+                            </td>
+                            <td>
+                                300 руб.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="table-first">
+                                <button class="table-delete"></button>
+                            </td>
+                            <td class="table-second">
+                                <img src="{% static 'images/hit3.png' %}" alt="" width="33">
+                            </td>
+                            <td class="table-third">
+                                Клубничный пломбир с присыпкой из белого шоколада
+                            </td>
+                            <td class="table-fourth">
+                                1 кг х <span class="cart-price">300 руб.</span>
+                            </td>
+                            <td>
+                                450 руб.
+                            </td>
+                        </tr>
+                    </table>
+                    <p class=" total-cart">Итого: 0 руб</p>
+                    <button class="button-cart button">Оформить заказ</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div>
+        <p class="header-time">С 10 до 20, ежедневно</p>
+        <p class="header-phone">8 812 450-25-25</p>
+    </div>
+</header>
+{% block content %}
+{% endblock %}
+<footer class="footer container">
+    <ul class="social-list">
+        <li><a class="social-link social-link-twitter" href="">twitter</a></li>
+        <li><a class="social-link social-link-instagram" href="">instagram</a></li>
+        <li><a class="social-link social-link-facebook" href="">facebook</a></li>
+        <li><a class="social-link social-link-vk" href="">vk</a></li>
+    </ul>
+    <ul class="footer-list">
+        <li><a href="" class="footer-link footer-link-providers">Для поставщиков</a></li>
+        <li><a href="" class="footer-link">О производстве</a></li>
+        <li><a href="" class="footer-link">Наши документы</a></li>
+        <li><a href="" class="footer-link">Экологические стандарты</a></li>
+    </ul>
+    <div>
+        <img src="{% static 'svg/logo-htmlacademy.svg' %}" alt="" width="108">
+        <p class="footer-made">Сделано в HTML academy © 2019</p>
+    </div>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

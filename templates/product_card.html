@@ -1,0 +1,5 @@
+<li class="products-item {% if product.is_hit == True %} products-hit {% endif %}">
+    <img src="{{product.image.url}}" alt="">
+    <p class="products-price">{{product.price}}₽<span class="products-kg">/кг</span></p>
+    <p class="products-title">{{product.name}}</p>
+</li>

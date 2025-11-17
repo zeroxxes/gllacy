@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Личный кабинет</h1>
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li {% if message.tags %} class="{{ message.tags }}"{% endif %} >
+        {{message}}
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+<h2>Редактирование профиля</h2>
+<form method="post" action="{% url 'edit_profile_url' %}">
+    {% csrf_token %}
+    {{profile_form}}
+    <button name="profile_submit" type="submit">Сохранить</button>
+</form>
+
+<h2>Изменение пароля</h2>
+<form method="post" action="{% url 'edit_profile_url' %}">
+    {% csrf_token %}
+    {{password_form}}
+    <button name="password_submit" type="submit">Сохранить</button>
+</form>
+
+
+
+
+{% endblock %}
